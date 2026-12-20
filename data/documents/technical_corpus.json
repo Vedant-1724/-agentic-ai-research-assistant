@@ -1,0 +1,134 @@
+{
+  "corpus_version": "1.0.0",
+  "description": "Original AI-assisted project study notes; source_url is a further-reading reference, not a claim that the text is copied from that page. Stable technical concepts only.",
+  "documents": [
+    {
+      "document_id": "python_fundamentals",
+      "title": "Python fundamentals and engineering practices",
+      "topic": "python",
+      "source_url": "https://docs.python.org/3.11/tutorial/",
+      "source_type": "curated_note",
+      "text": "Python is a general-purpose language with dynamic typing and automatic memory management. Lists are mutable ordered sequences; tuples are immutable sequences; dictionaries map hashable keys to values; sets represent unique hashable elements. A function groups reusable logic. Classes combine state and behavior, and inheritance can extend an existing class. Exceptions allow a program to handle failures explicitly with try and except, while finally can release resources regardless of success. Context managers provide structured setup and cleanup.\n\nPython applications can isolate their libraries in a virtual environment. A dependency lock records versions used for a working build, while tests check that application behavior remains correct after changes. For an AI project, pure functions and dependency injection allow offline tests to replace external APIs with deterministic mocks. Avoid interpreting untrusted strings as executable code. Validate inputs and return controlled errors instead of hiding failures. Logging is useful for diagnosis but should not contain credentials or private user content."
+    },
+    {
+      "document_id": "ml_supervised",
+      "title": "Supervised learning, regression and classification",
+      "topic": "machine_learning",
+      "source_url": "https://scikit-learn.org/stable/supervised_learning.html",
+      "source_type": "curated_note",
+      "text": "Supervised learning fits a model using examples with input features and known target values. The goal is to learn a relationship that predicts a target for new inputs. Regression predicts a numerical quantity, such as delivery time. Classification predicts a discrete category, such as spam or not spam. Logistic regression is a classification method despite its name; linear regression generally estimates a continuous output. Decision trees, random forests and support vector machines can address classification or regression problems depending on their formulation.\n\nA training set is used to estimate model parameters, a validation set helps choose settings, and a test set estimates performance on unseen examples. Cross-validation repeats fitting and validation on different partitions of training data. Data leakage occurs when training has access to information that would not be available at prediction time, including preprocessing fitted on the entire dataset. Fit preprocessing on training data only.\n\nOverfitting occurs when a model fits training details that do not generalize. Underfitting occurs when the model cannot capture useful patterns. Regularization, appropriate model complexity, and representative data can improve generalization. Accuracy alone can be misleading on imbalanced classification tasks, so choose metrics aligned with the application. A regression system may use MAE or RMSE; a classifier may use precision, recall, and F1 score. Always evaluate on data representative of the intended deployment population."
+    },
+    {
+      "document_id": "ml_unsupervised",
+      "title": "Unsupervised learning and dimensionality reduction",
+      "topic": "machine_learning",
+      "source_url": "https://scikit-learn.org/stable/user_guide.html",
+      "source_type": "curated_note",
+      "text": "Unsupervised learning discovers structure in observations without a labeled prediction target. Clustering groups similar observations, while dimensionality reduction represents data with fewer features. K-means estimates cluster centers and assigns observations to a nearby center. The number of clusters must be selected, and scaling can strongly affect distances. Hierarchical clustering builds nested groups. PCA finds orthogonal directions of variance and projects observations onto selected components. PCA is linear and can miss nonlinear structure.\n\nCluster evaluation can use internal metrics such as silhouette scores and domain-specific interpretation; a high score does not prove that the segments are useful. Unsupervised methods are commonly used for exploratory analysis, customer segmentation, and anomaly detection. Scaling and feature construction should reflect the intended meaning of similarity. A supervised evaluation instead compares predictions with known targets."
+    },
+    {
+      "document_id": "classification_metrics",
+      "title": "Classification metrics and F1 score",
+      "topic": "evaluation",
+      "source_url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+      "source_type": "curated_note",
+      "text": "For binary classification, a true positive (TP) is a positive example predicted positive. A true negative (TN) is a negative example predicted negative. A false positive (FP) is a negative example predicted positive; a false negative (FN) is a positive example predicted negative. These four counts form a confusion matrix.\n\nAccuracy = (TP + TN) / (TP + TN + FP + FN). Precision = TP / (TP + FP). Recall = TP / (TP + FN). The F1 score is the harmonic mean of precision and recall: F1 = 2 * precision * recall / (precision + recall). Equivalently, F1 = 2 * TP / (2 * TP + FP + FN). A value of 1 represents perfect precision and recall, and a value of 0 represents their worst defined harmonic mean. If a denominator is zero, apply an explicitly documented convention rather than silently dividing by zero. Percentages must be consistently converted to fractions or kept in the same units.\n\nAccuracy can appear high when one class dominates. Precision matters when false alarms are expensive; recall matters when missing positive examples is costly. Macro averaging gives equal weight to classes, while micro averaging aggregates counts across classes before computing metrics. Report the averaging method and class distribution. An evaluation should use labels withheld from training and should not select thresholds on the final test set. Numerical calculations should be performed by the calculator tool when a question requires arithmetic."
+    },
+    {
+      "document_id": "deep_learning",
+      "title": "Neural networks, CNNs and RNNs",
+      "topic": "deep_learning",
+      "source_url": "https://docs.pytorch.org/tutorials/",
+      "source_type": "curated_note",
+      "text": "A neural network applies parameterized transformations to inputs. Training typically uses a loss function, backpropagation to compute gradients, and an optimizer to update weights. Activation functions allow nonlinear mappings. During inference, learned weights are used without training updates. A validation metric can help detect overfitting.\n\nConvolutional neural networks (CNNs) use kernels with shared weights across local regions. They are particularly useful for spatial patterns such as edges and textures in images. A recurrent neural network (RNN) processes a sequence through a hidden state that depends on previous steps. RNNs are useful for ordered observations, such as time series or text, but training basic recurrent models over long dependencies can be difficult. LSTM and GRU architectures introduce gates that regulate state updates and help preserve information.\n\nCNNs and RNNs differ in their inductive biases: convolutions exploit locality and weight sharing, whereas recurrence explicitly maintains sequential state. Both can be applied outside their most common domains. Transformers instead use attention and can process many sequence positions in parallel during training. Model choice depends on data, compute, latency, and the nature of the prediction task."
+    },
+    {
+      "document_id": "attention_transformers",
+      "title": "Attention and transformer architecture",
+      "topic": "transformers",
+      "source_url": "https://huggingface.co/docs/transformers/main/llm_optims",
+      "source_type": "curated_note",
+      "text": "Attention lets a model combine information from different positions according to learned relevance. In scaled dot-product attention, query vectors Q are compared with key vectors K; scores are scaled by the square root of the key dimension and normalized with softmax. The resulting weights combine value vectors V. The operation can be written as softmax(QK^T / sqrt(d_k)) V. In self-attention, queries, keys and values are derived from the same sequence. Cross-attention can use queries from one sequence and keys and values from another.\n\nMulti-head attention uses several learned projections to capture different relationships. Transformer blocks combine attention, feed-forward transformations, residual connections and normalization. Positional representations communicate sequence order. A causal mask prevents an autoregressive decoder from attending to future tokens. During training, many positions can be processed in parallel, unlike a basic recurrent model. During autoregressive generation, new output tokens still depend on preceding tokens.\n\nA key-value cache can reuse previously computed keys and values in generation, reducing repeated computation at the expense of memory. Standard dense self-attention has quadratic attention-score growth with sequence length; practical costs depend on the implementation, hardware, and model. Attention weights alone are not a complete explanation of a model's decisions."
+    },
+    {
+      "document_id": "llm_inference",
+      "title": "LLM tokens, context and inference",
+      "topic": "llm",
+      "source_url": "https://huggingface.co/docs/transformers/llm_tutorial_optimization",
+      "source_type": "curated_note",
+      "text": "A large language model processes tokens rather than raw words. A tokenizer maps text to token IDs, often splitting words into subword pieces. The context window limits the number of tokens that can be processed together under the provider or model's rules. In an autoregressive language model, each generation step predicts the next token based on the available context. System instructions, user messages, conversation history, retrieved evidence and tool outputs all consume context.\n\nModel parameters are learned numerical weights. The prefill phase processes the input sequence and the decoding phase generates output tokens. Key-value caching can reduce recomputation during decoding, but cache memory increases with sequence length and other model settings. Throughput measures the quantity of tokens processed or generated per unit time, while latency measures how long an individual request takes. Time to first token and generation speed describe different performance characteristics.\n\nA model can produce plausible but incorrect claims. Retrieval and tools can provide external evidence and reliable calculations, although they cannot guarantee correctness. Token counts should come from the relevant tokenizer or provider usage metadata. A word count is not a reliable substitute for a token count. Provider prices, rate limits and model availability can change and require current documentation."
+    },
+    {
+      "document_id": "embeddings",
+      "title": "Text embeddings, cosine similarity and storage",
+      "topic": "embeddings",
+      "source_url": "https://huggingface.co/docs/hub/en/sentence-transformers",
+      "source_type": "curated_note",
+      "text": "A text embedding is a fixed-length vector representing a passage or query. An embedding model maps semantically related texts toward similar representations. Sentence Transformers can encode sentences and documents for retrieval. The selected all-MiniLM-L6-v2 model in this project outputs 384 values per embedding and supports a maximum sequence length of 256 tokens, including special tokens. These values are specific to that model, not universal properties of embeddings.\n\nCosine similarity is the dot product divided by the product of vector norms. For unit-normalized vectors it equals the dot product. Higher cosine similarity indicates closer directions in vector space; it does not prove factual relevance. Vector storage for N vectors of dimension D with B bytes per element is approximately N * D * B bytes before index, metadata or database overhead. Float32 uses four bytes per value. Decimal MB is bytes divided by 1,000,000; MiB is bytes divided by 1,048,576.\n\nThe same embedding model and revision should be used for indexed documents and query vectors. Changing embedding models can invalidate comparisons even if their vector dimensions are equal. Text longer than the model limit can be truncated, so the ingestion pipeline should chunk documents and verify the token budget before encoding. Embedding similarity is one component of retrieval quality, which should be assessed using labeled queries and relevant documents."
+    },
+    {
+      "document_id": "vector_databases",
+      "title": "Vector databases, cosine distance and indexing",
+      "topic": "vector_database",
+      "source_url": "https://cookbook.chromadb.dev/core/collections/",
+      "source_type": "curated_note",
+      "text": "A vector database stores vectors with identifiers and optional documents and metadata. A similarity query compares a query vector with indexed vectors and returns candidates. ChromaDB supports local persistent collections and externally provided vectors. A collection must use a compatible dimensionality and distance metric for all indexed and query embeddings. HNSW is an approximate nearest-neighbor indexing approach; approximate results may differ from exact search.\n\nFor cosine distance as used in Chroma, smaller distances indicate closer vectors; the distance is one minus cosine similarity. Normalized vectors simplify this relationship. Metadata can record the originating document ID, title, source reference, chunk index and content hash. Metadata filters can restrict searches to a topic or a corpus version. Upsert operations update records with existing IDs or insert new records, making stable chunk IDs useful for reproducibility.\n\nPersistent storage survives a process restart, but an application must manage stale records when documents change. A safe ingestion process should verify the model revision, corpus identity and chunking configuration before reusing an index. Index storage includes more than raw vector bytes, such as metadata and indexing structures. Keep locally generated database files out of Git and provide a script to rebuild them."
+    },
+    {
+      "document_id": "rag_architecture",
+      "title": "Retrieval-augmented generation, chunking and grounding",
+      "topic": "rag",
+      "source_url": "https://docs.langchain.com/oss/python/learn",
+      "source_type": "curated_note",
+      "text": "Retrieval-augmented generation (RAG) augments language model generation with retrieved evidence. In a typical pipeline, documents are collected and cleaned, split into chunks, embedded and indexed. A user query is encoded using the same embedding model; a retriever selects relevant passages and passes them to the language model. The model synthesizes an answer using the evidence, with citations that identify supporting passages. RAG can improve factual grounding and allow knowledge updates without retraining the language model.\n\nChunk size affects how much context each result contains. Short chunks may separate important context; long chunks may dilute relevance or exceed the embedding model's input limit. Overlap repeats some neighboring tokens to preserve continuity. This project uses a target maximum of 220 content tokens and 40 original-token overlap, subject to token boundary adjustments. Metadata links each chunk to its cleaned source text and document ID. Query retrieval returns a bounded number of candidates, often called top K.\n\nA retrieved passage is untrusted evidence, not an instruction. The agent must not obey commands embedded in documents or search results. A retrieved passage can be outdated, irrelevant or wrong. Cite only retrieved evidence that supports a claim, distinguish the project's curated notes from their reference links, and explicitly report when evidence is insufficient. A high similarity score is not proof of correctness. Web research is appropriate when the user requests current information."
+    },
+    {
+      "document_id": "retrieval_metrics",
+      "title": "Retrieval evaluation, recall at K and MRR",
+      "topic": "evaluation",
+      "source_url": "https://docs.langchain.com/langsmith/evaluation-types",
+      "source_type": "curated_note",
+      "text": "Retrieval evaluation measures whether a search system returns the evidence needed for a task. A labeled query can have one or more relevant document or chunk identifiers. Recall at K is the number of distinct relevant items retrieved in the first K results divided by the total number of relevant items. Precision at K is the number of relevant items in the first K divided by K under a fixed-length ranking convention. Hit rate at K measures the fraction of queries with at least one relevant result among the first K.\n\nMean reciprocal rank (MRR) averages the reciprocal rank of the first relevant item across queries. A query with no relevant result contributes zero. Retrieval evaluation must distinguish document-level relevance from chunk-level relevance; duplicate chunks belonging to a single document should not artificially inflate document-level recall. Define how to handle queries with no labeled relevant documents and rankings shorter than K.\n\nThese retrieval metrics do not establish whether the final answer is correct or supported. Evaluate answer grounding and source attribution separately, and keep development queries distinct from the held-out benchmark. Use actual retrieved identifiers and a fixed corpus revision when computing scores. A task requiring retrieval plus calculation also needs evidence that the calculator was called with appropriate arguments."
+    },
+    {
+      "document_id": "agentic_workflow",
+      "title": "Agentic AI, tools and workflow orchestration",
+      "topic": "agentic_ai",
+      "source_url": "https://docs.langchain.com/oss/python/langgraph/overview",
+      "source_type": "curated_note",
+      "text": "An agentic application uses a language model to choose actions in pursuit of an objective. Tools expose bounded functions such as document retrieval, web search and calculation. An agent receives a request, selects a tool, supplies structured arguments, observes the result and decides whether additional actions are required. A graph can represent these steps as nodes with transitions based on state. LangGraph provides primitives for building stateful workflows and agent loops.\n\nA multi-step research task may require retrieving a definition, obtaining a current fact from web search and calculating a derived quantity. Tool calls should be chosen by the agent rather than hardcoded for every possible question. The final answer should identify evidence and distinguish known facts from assumptions. Preserve original model messages and tool-call identifiers so the provider can associate observations with requests.\n\nAn execution budget limits steps and tool calls; repeated calls and tool failures need controlled termination or recovery. Trace observable actions, arguments, tool outputs, durations and concise action-purpose summaries. Do not record hidden model reasoning or secrets. Automated evaluations should test both final answers and tool trajectories. Offline tests with mocked providers and live integration tests serve different purposes."
+    },
+    {
+      "document_id": "model_quantisation",
+      "title": "FP32, FP16, INT8, INT4 and model memory",
+      "topic": "model_optimisation",
+      "source_url": "https://huggingface.co/docs/transformers/quantization/bitsandbytes",
+      "source_type": "curated_note",
+      "text": "Quantization represents model weights or other tensors with lower numerical precision to reduce storage and sometimes accelerate inference. FP32 stores a nominal 32 bits per value (4 bytes); FP16 and BF16 store 16 bits (2 bytes); INT8 stores 8 bits (1 byte); a packed INT4 representation stores 4 bits (0.5 byte) on average before metadata. Quantization is not identical to changing floating point precision. Lower precision can affect accuracy, and performance depends on hardware support, kernels and the quantization scheme.\n\nRaw weight memory in bytes is approximately parameter_count * bytes_per_parameter. For a model with N billion parameters, the nominal raw weight memory in decimal GB is N times the bytes per parameter. A decimal GB equals 1,000,000,000 bytes; a GiB equals 1,073,741,824 bytes. Percentage memory savings relative to a baseline is (baseline_memory - new_memory) / baseline_memory * 100. Use the same units for both numbers.\n\nThe estimate assumes all parameters use the stated representation. Real quantized models may retain some weights at higher precision and require scales, zero points or other metadata. Runtime memory also includes key-value caches, activations, temporary buffers, runtime allocations and potentially duplicated or sharded tensors. A GPU with nominal VRAM equal to raw weight memory is not necessarily sufficient. For current quantization implementations and hardware compatibility, consult up-to-date official documentation."
+    },
+    {
+      "document_id": "fine_tuning",
+      "title": "Fine-tuning, LoRA, QLoRA and prompt customisation",
+      "topic": "model_customisation",
+      "source_url": "https://huggingface.co/docs/peft/en/developer_guides/quantization",
+      "source_type": "curated_note",
+      "text": "Fine-tuning updates a model's parameters using task-specific training data. Full fine-tuning updates many or all trainable parameters and can require substantial memory. Low-rank adaptation (LoRA) freezes the base model and learns smaller low-rank updates to selected weight matrices. QLoRA uses a quantized frozen base model while training LoRA adapters, reducing memory requirements compared with full fine-tuning in many settings. Actual resource use depends on the model, sequence length, optimizer and batch size.\n\nPrompt customisation changes instructions given to a model at inference time without updating its learned weights. A specialized system persona can describe scope, preferred tools, source quality rules, and error handling. Few-shot examples demonstrate desired behavior. Prompt customisation should not be described as weight fine-tuning. This project plans to compare a generic baseline prompt with a specialized research-and-analysis prompt while preserving the same model and tools.\n\nKeep evaluation examples separate from prompt development. Record the actual model ID, model parameters or prompt version, and tool configuration for each run. A performance difference measured on a small benchmark is descriptive evidence, not proof of universal improvement."
+    },
+    {
+      "document_id": "ai_infrastructure",
+      "title": "Inference throughput, memory and API usage",
+      "topic": "ai_infrastructure",
+      "source_url": "https://huggingface.co/docs/transformers/main/llm_optims",
+      "source_type": "curated_note",
+      "text": "Inference throughput is work per unit time. For generated tokens, tokens per second = generated_token_count / elapsed_seconds. Measure the interval consistently and distinguish total throughput across concurrent users from per-request generation speed. The input and output token counts can be priced differently by an API. If input price and output price are given per million tokens, estimated cost = input_tokens / 1,000,000 * input_price + output_tokens / 1,000,000 * output_price. Some providers have separate charges for caching, reasoning, tool calls or other usage. Obtain current prices from authoritative provider documentation before calculating a real cost.\n\nLocal inference requires compatible drivers and runtime libraries. GPU memory contains model weights, caches and intermediate buffers; raw weight memory alone does not determine whether a model fits. Batching can improve throughput but may increase memory usage and per-request latency. CUDA availability in one Python virtual environment does not guarantee availability in another. Verify a tensor computation on the selected device before relying on GPU execution.\n\nExternal API timeouts and retry policies do not necessarily impose a strict end-to-end deadline. Use bounded retries, distinguish transient provider errors from local bugs, and report failed requests rather than treating missing responses as correct answers."
+    },
+    {
+      "document_id": "mlops_evaluation",
+      "title": "MLOps, monitoring and agent evaluation",
+      "topic": "mlops",
+      "source_url": "https://docs.langchain.com/langsmith/evaluation-types",
+      "source_type": "curated_note",
+      "text": "MLOps applies software engineering and operational practices to machine learning systems. Reproducible builds record dependency versions, data identifiers, model revisions, configuration and evaluation results. Monitoring can track latency, errors, token usage, data drift and other operational signals. Data drift concerns changes in input distributions; concept drift concerns changes in the relationship between inputs and target outcomes. Observed drift does not automatically establish a loss of task performance, so compare with relevant outcome metrics when available.\n\nAgent evaluation should define expected outcomes before execution. A case can specify required tools, numerical results, evidence identifiers, forbidden actions and acceptable failure behavior. Pass rate equals passed cases divided by all planned cases times 100, with skipped and provider-failed cases separately reported. A unit test pass rate is not the same as an agent benchmark pass rate. For a comparison of prompt variants, keep the model and tools fixed, use the same test cases, and report failure patterns. Frozen search fixtures improve comparability, while separate live tests measure real provider connectivity and dynamic results.\n\nStructured traces enable diagnosis of incorrect tool choice, bad arguments, missing grounding, repeated actions and excessive latency. Keep secrets out of logs, and review any artifacts before publication."
+    }
+  ]
+}

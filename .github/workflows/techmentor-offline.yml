@@ -1,0 +1,60 @@
+name: TechMentor offline regression
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-cpu:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      LANGSMITH_TRACING: "false"
+      ANONYMIZED_TELEMETRY: "False"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify release evidence
+        run: python -m scripts.verify_release --files-only
+      - name: Install locked API environment (CPU substitute only)
+        shell: pwsh
+        run: |
+          $lock = Get-Content requirements-api-lock.txt
+          if (@($lock | Where-Object { $_ -eq 'torch==2.9.1+cu128' }).Count -ne 1) {
+              throw "Unexpected Windows CUDA lock; inspect before modifying CPU route."
+          }
+          $lock -replace '^torch==2\.9\.1\+cu128$', 'torch==2.9.1+cpu' |
+              Set-Content -Encoding ascii "$env:RUNNER_TEMP/requirements-cpu.txt"
+          python -m pip install --no-deps "torch==2.9.1+cpu" --index-url https://download.pytorch.org/whl/cpu
+          if ($LASTEXITCODE -ne 0) { throw "CPU torch install failed." }
+          python -m pip install -r "$env:RUNNER_TEMP/requirements-cpu.txt"
+          if ($LASTEXITCODE -ne 0) { throw "Dependency installation failed." }
+          python -m pip check
+      - name: Verify frozen dataset and run offline tests
+        shell: pwsh
+        run: |
+          python -m src.evaluation.dataset
+          if ($LASTEXITCODE -ne 0) { throw "Frozen dataset verification failed." }
+          python -m pytest -m "not live" -q --tb=short
+          if ($LASTEXITCODE -ne 0) { throw "Offline regression failed." }
+          python -m src.evaluation.runner --smoke
+          if ($LASTEXITCODE -ne 0) { throw "Evaluation harness smoke failed." }
+          python -m src.observability.demo
+      - name: Install isolated UI and verify fixtures
+        shell: pwsh
+        run: |
+          python -m venv .venv/frontend-env
+          if ($LASTEXITCODE -ne 0) { throw "Frontend environment creation failed." }
+          & ".\.venv\frontend-env\Scripts\python.exe" -m pip install -r requirements-ui-lock.txt
+          if ($LASTEXITCODE -ne 0) { throw "Frontend dependency installation failed." }
+          & ".\.venv\frontend-env\Scripts\python.exe" -m pip check
+          if ($LASTEXITCODE -ne 0) { throw "Frontend dependency check failed." }
+          & ".\.venv\frontend-env\Scripts\python.exe" -m frontend.ui_smoke

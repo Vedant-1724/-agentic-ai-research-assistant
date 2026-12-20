@@ -1,0 +1,23 @@
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-ra --strict-markers"
+
+markers = [
+    "unit: isolated unit tests",
+    "integration: component integration tests",
+    "live: tests requiring external API access",
+    "slow: tests requiring extended execution time",
+]
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false

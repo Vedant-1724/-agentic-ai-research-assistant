@@ -1,0 +1,90 @@
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.toml
+
+# Python build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Linters and type checkers
+.mypy_cache/
+.ruff_cache/
+.pyright/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Generated vector databases
+artifacts/chroma_db/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Runtime logs
+artifacts/logs/
+*.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Local model caches
+.cache/
+models/
+huggingface_cache/
+
+# Large model weights
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.gguf
+*.onnx
+
+# Local source documents
+data/documents/*
+!data/documents/.gitkeep
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Version-controlled curated knowledge base
+!data/documents/technical_corpus.json

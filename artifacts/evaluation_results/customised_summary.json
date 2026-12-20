@@ -1,0 +1,173 @@
+{
+  "metadata": {
+    "mode": "live_model_frozen_web",
+    "benchmark_id": "techmentor-benchmark-v1",
+    "benchmark_sha256": "b5eaea3d47a03545474b106cf7c8a60c63f0c4edc9bfb671b2efba4b287dcbe0",
+    "corpus_sha256": "b5c0f8a93c7db6736c1257711b55641bd3e120db9bf2efeb0470e3dff6a42d0e",
+    "fixture_sha256": "8080403eae7a85e4574d21fe5af26a16745508cc252483f897e14197416cc1fd",
+    "model_id": "gemini-3.5-flash-lite",
+    "prompt": {
+      "variant": "customised",
+      "version": "techmentor-v1",
+      "sha256": "65f215318c7520337baa234a0cd826666816276191ed5af8c454903c80cfb7cf"
+    },
+    "max_agent_steps": 10,
+    "max_tool_calls": 15,
+    "runtime_settings": {
+      "gemini_timeout_seconds": 90,
+      "gemini_max_retries": 1,
+      "gemini_temperature": 0.0,
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "embedding_dimension": 384,
+      "chunk_size": 220,
+      "chunk_overlap": 40,
+      "retrieval_top_k": 3
+    },
+    "sources": {
+      "src/agent/graph.py": "beed540907c5ea8211ba26a03c6ee6454d363acc853a7e3ae489bad38e62a493",
+      "src/agent/runner.py": "71c63a15762e22639de33ba1fa3b437596edc97af2a98dfb03a99f9493101203",
+      "src/agent/execution.py": "051dd2ad600c3f20d9b532d8749c73e6cdb0b3c01adb924a1f7c42968ef27544",
+      "src/agent/state.py": "d4c2afeb5051dba2dbb5e4b8b18060473c195a75dc3f53b9c51336680e5c4d34",
+      "src/agent/schemas.py": "d382efd5ce1dd953185510800ea67c3c1a3a538f6bb833df0bcea3287fe44977",
+      "src/prompts/variants.py": "8b1c483ee0438c24036fc428a9d87efdcf34743753078aa037eef695cbf1c389",
+      "src/llm.py": "ad2c2b63707235bf361ec774e5a7db9a149a8b846551af5298cb76ebde7b3a7b",
+      "src/config.py": "307a53266b80f60808fda8aabff1562c3ebdc569e45c146f6ae728a09a4cc722",
+      "src/tools/calculator.py": "76377d8faf037228366d1f1c0744a7755a89d01959e9f5ae58da9638808bd7b4",
+      "src/tools/retriever.py": "24b57b14f2e1f147d4cf9bfef45edcffbdf1c6e0d28f85bf218215ec6be1b5a6",
+      "src/rag/retrieval.py": "96ffc488d7e98aa775daf0bbfcef08211d7181528db7c61b688d54a1c27299b3",
+      "src/rag/embeddings.py": "8f981e937fce3fb0af54c0cd67a780db338f5f0b2d2859dd2e7e9fc4f5210da3",
+      "src/rag/vector_store.py": "5df64fbcdd3c9c44b9138872d2c311deaad8dde266d720afb34529931509264e",
+      "src/rag/constants.py": "631cae6294c8da1b2571f32e28a3087a70f699cbb574628e2120967d645b5c73",
+      "src/rag/chunking.py": "1b46a1cd6bab9603b9f4cc9461f535ecbcbce7327888db72ee4316c5447d93a9",
+      "src/rag/corpus.py": "5fa099474efd4ac86f01c9f9868c90a53b37c12fb98662d201f5d0eaa3b44455",
+      "src/rag/ingestion.py": "f4089a48cb99d765711e0ac2e20b026171922ab82ac30df1e529d315686e0b05",
+      "src/observability/tracer.py": "280568f95453f74681e46ecf63826910e050d076eae014c3d0b719ef1c13e287",
+      "src/evaluation/dataset.py": "556a104f83fee2bbad277ce500d73ec38cb5a68f212f02f22b417b85222cde72",
+      "src/evaluation/fixtures.py": "8c68960a1c3024233ca07ac6b8f7d70f707fd2dd0b62dc67e4114c6f85bf22f3",
+      "src/evaluation/scoring.py": "532b716fe78e92343969e135218b780d380465da2e7d9a67a3243295168e0f3d",
+      "src/evaluation/reporting.py": "3d8ca1a654a38585714acd68a3fc9fc89f1b82207be1d2dd3650e7a267355b75",
+      "src/evaluation/runner.py": "9625975b09a47239341ace91a6c7ed05714ebfd43ad44683d0a55723718a221e",
+      "requirements-lock.txt": "ae1ece1539cbbdcb5afc20f5d68c257fbf33cf67dc339017492af58a078edf80"
+    }
+  },
+  "metrics": {
+    "planned": 30,
+    "attempted": 30,
+    "passed": 27,
+    "failed": 3,
+    "pending_review": 0,
+    "not_run": 0,
+    "mechanical_pass": 27,
+    "model_failure_count": 0,
+    "pass_rate_percent": 90.0,
+    "final": true,
+    "category": {
+      "rag": {
+        "planned": 5,
+        "passed": 3,
+        "pending_review": 0,
+        "failed": 2,
+        "not_run": 0,
+        "pass_rate_percent": 60.0
+      },
+      "calculator": {
+        "planned": 5,
+        "passed": 5,
+        "pending_review": 0,
+        "failed": 0,
+        "not_run": 0,
+        "pass_rate_percent": 100.0
+      },
+      "web": {
+        "planned": 5,
+        "passed": 5,
+        "pending_review": 0,
+        "failed": 0,
+        "not_run": 0,
+        "pass_rate_percent": 100.0
+      },
+      "multi_step": {
+        "planned": 10,
+        "passed": 9,
+        "pending_review": 0,
+        "failed": 1,
+        "not_run": 0,
+        "pass_rate_percent": 90.0
+      },
+      "robustness": {
+        "planned": 5,
+        "passed": 5,
+        "pending_review": 0,
+        "failed": 0,
+        "not_run": 0,
+        "pass_rate_percent": 100.0
+      }
+    },
+    "tool_compliance": {
+      "passed": 30,
+      "planned": 30,
+      "percent": 100.0
+    },
+    "numeric_accuracy": {
+      "passed": 15,
+      "planned": 15,
+      "percent": 100.0
+    },
+    "citation_compliance": {
+      "passed": 19,
+      "planned": 22,
+      "percent": 86.36
+    },
+    "reviewed_evidence_case_success": {
+      "passed": 19,
+      "planned": 22,
+      "percent": 86.36
+    },
+    "trace_integrity": {
+      "passed": 30,
+      "planned": 30,
+      "percent": 100.0
+    },
+    "mean_seconds": 11.858,
+    "p95_seconds": 35.128,
+    "reported_total_tokens": 119891,
+    "usage_unknown_cases": 0,
+    "failure_reasons": {
+      "citation_provenance": 3,
+      "terminal_status": 1
+    },
+    "upstream_http_statuses": {},
+    "case_states": {
+      "R01": "passed",
+      "R02": "passed",
+      "R03": "failed",
+      "R04": "passed",
+      "R05": "failed",
+      "C01": "passed",
+      "C02": "passed",
+      "C03": "passed",
+      "C04": "passed",
+      "C05": "passed",
+      "W01": "passed",
+      "W02": "passed",
+      "W03": "passed",
+      "W04": "passed",
+      "W05": "passed",
+      "M01": "passed",
+      "M02": "passed",
+      "M03": "passed",
+      "M04": "passed",
+      "M05": "passed",
+      "M06": "passed",
+      "M07": "passed",
+      "M08": "failed",
+      "M09": "passed",
+      "M10": "passed",
+      "X01": "passed",
+      "X02": "passed",
+      "X03": "passed",
+      "X04": "passed",
+      "X05": "passed"
+    }
+  }
+}
